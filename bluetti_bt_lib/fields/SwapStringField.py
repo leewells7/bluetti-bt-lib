@@ -14,4 +14,4 @@ class SwapStringField(DeviceField):
         super().__init__(name, address, size)
 
     def parse(self, data: bytes) -> str:
-        return swap_bytes(data).rstrip(b"\0").decode("ascii", errors="ignore")
+        return swap_bytes(data).strip(b"\0").decode("ascii", errors="ignore")
