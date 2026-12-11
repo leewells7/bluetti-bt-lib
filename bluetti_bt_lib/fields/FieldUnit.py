@@ -43,6 +43,7 @@ FIELD_UNIT: Dict[FieldName, str] = {
     FieldName.INTERNAL_DC_INPUT_CURRENT: "A",
     FieldName.INTERNAL_DC_INPUT_POWER: "W",
     FieldName.INTERNAL_DC_INPUT_VOLTAGE: "V",
+    FieldName.INTERNAL_TEMPERATURE: "°C",
     FieldName.POWER_GENERATION: "kWh",
     FieldName.PV_S1_CURRENT: "A",
     FieldName.PV_S1_POWER: "W",
@@ -63,6 +64,7 @@ FIELD_UNIT: Dict[FieldName, str] = {
     # Battery pack fields
     FieldName.PACK_BATTERY_SOC: "%",
     FieldName.PACK_CELL_VOLTAGES: "V",
+    FieldName.PACK_TEMPERATURE: "°C",
     FieldName.PACK_VOLTAGE: "V",
 }
 
