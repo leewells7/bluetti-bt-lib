@@ -23,17 +23,14 @@ async def async_parse_file(filename: str):
 
     registers_map = bytearray(40000)
 
-    registers: list[bytes] = [
-        bytes.fromhex(b) if len(b) > 0 else b"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
-        for b in data.registers.values()
-    ]
+    for reg_addr, hex_str in data.registers.items():
+        if len(hex_str) > 0:
+            byte_offset = int(reg_addr) * 2
+            raw_bytes = bytes.fromhex(hex_str)
+            registers_map[byte_offset : byte_offset + len(raw_bytes)] = raw_bytes
 
-    i = 0
-    for r in registers:
-        registers_map[i : i + 20] = r
-        i += 20
-
-    parsed = device.parse(1, registers_map, 0)
+    # Pass 0 (not 1) because registers_map[0] is register 0
+    parsed = device.parse(0, registers_map, 0)
 
     device_type = parsed.get(FieldName.DEVICE_TYPE.value)
 
@@ -44,7 +41,7 @@ async def async_parse_file(filename: str):
 
     device = build_device(device_type + "12345678")
 
-    data = device.parse(1, registers_map, 0)
+    data = device.parse(0, registers_map, 0)
 
     print()
     for key, value in data.items():
