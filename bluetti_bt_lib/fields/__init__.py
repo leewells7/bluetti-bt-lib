@@ -7,6 +7,7 @@ from .BoolFieldNonZero import *
 from .DecimalArrayField import *
 from .DecimalField import *
 from .EnumField import *
+from .OffsetIntField import *
 from .SelectField import *
 from .SerialNumberField import *
 from .StringField import *
