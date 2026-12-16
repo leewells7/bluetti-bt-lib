@@ -23,7 +23,7 @@ class EL30mini(BaseDeviceV2):
                 UIntField(FieldName.CTRL_ECO_MIN_POWER_AC, 2019),
                 SelectField(FieldName.CTRL_CHARGING_MODE, 2020, ChargingMode),
                 SwitchField(FieldName.CTRL_POWER_LIFTING, 2021),
-                DecimalField(FieldName.PACK_VOLTAGE, 100, 2, min=0, max=50),
+                DecimalField(FieldName.PACK_VOLTAGE, 100, 2, min=0, max=12),
                 DecimalArrayField(FieldName.PACK_CELL_VOLTAGES, 6400, 3, 3),
                 UIntField(FieldName.PACK_TEMPERATURE, 6405),
                 OffsetIntField(FieldName.INTERNAL_TEMPERATURE, 6421, offset=40, min=-40, max=150),
