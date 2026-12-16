@@ -26,6 +26,11 @@ class EL30mini(BaseDeviceV2):
                 DecimalField(FieldName.PACK_VOLTAGE, 100, 2, min=0, max=12),
                 DecimalArrayField(FieldName.PACK_CELL_VOLTAGES, 6400, 3, 3),
                 UIntField(FieldName.PACK_TEMPERATURE, 6405),
-                OffsetIntField(FieldName.INTERNAL_TEMPERATURE, 6421, offset=40, min=-40, max=150),
+                OffsetIntField(FieldName.INTERNAL_TEMPERATURE, 6421, offset=40, min=-40, max=250),
+                UIntField(FieldName.IT_6420, 6420),
+                UIntField(FieldName.IT_6421, 6421),
+                UIntField(FieldName.IT_6422, 6422),
+                UIntField(FieldName.IT_6423, 6423),
+                UIntField(FieldName.IT_6424, 6424),
             ],
         )

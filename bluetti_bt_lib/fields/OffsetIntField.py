@@ -15,7 +15,8 @@ class OffsetIntField(UIntField):
         self.offset = offset
 
     def parse(self, data: bytes) -> int:
-        return super().parse(data) - self.offset
+        val = super().parse(data)
+        return val - self.offset if val >= 20 else val
 
     def in_range(self, value: int) -> bool:
         if self.min is not None and self.min > value:
